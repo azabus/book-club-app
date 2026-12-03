@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-03T13:22:05.515739+00:00",
+  "status": "fail",
+  "error": "Error('Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/\\nCall log:\\n  - navigating to \"http://127.0.0.1:8765/\", waiting until \"load\"\\n')",
+  "trace": []
+}

@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.env
+test-results/
+backups/
+*.dump
+*.dump.sha256
+*.sqlite3*

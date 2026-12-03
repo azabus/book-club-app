@@ -1,0 +1,201 @@
+build: prototype-e6cb0b0abd4c
+scenario_ref: SC-01
+cases:
+- id: TC-01
+  kind: normal
+  title: Сценарий А
+  scenario_ref: SC-01
+  story_refs:
+  - US-01
+  - US-02
+  - US-03
+  - US-04
+  - US-05
+  - US-06
+  - US-07
+  - US-08
+  initial_state: Новый клуб, Анна организатор, Мария участник
+  test_data: Уникальный суффикс в автоматическом тесте; точные действия и данные в tests/prototype_api.py
+  steps:
+  - action: Создать клуб и вступить по коду
+    expected: Обе роли подтверждены, HTTP 201/200
+  - action: Создать Кармилла/Дракула; обе голосуют за Кармиллу
+    expected: Результат 2 голоса; первый выбор сохранён
+  - action: Закрыть и назначить 05.12 15:00 МСК, Библиотека А
+    expected: Победитель Кармилла, встреча доступна
+  - action: Мария сохраняет текст и PNG с публикацией
+    expected: ID, фото в личном трекере; тот же ID в клубе; у Анны нет
+- id: TC-02
+  kind: normal
+  title: Сценарий Б
+  scenario_ref: SC-01
+  story_refs:
+  - US-03
+  - US-04
+  - US-05
+  - US-06
+  - US-07
+  - US-08
+  initial_state: Новый клуб, Мария организатор, Анна и Ольга участники
+  test_data: Уникальный суффикс в автоматическом тесте; точные действия и данные в tests/prototype_api.py
+  steps:
+  - action: Создать Крампус/Снеговик
+    expected: Два варианта
+  - action: Анна и Ольга голосуют Крампус, Мария Снеговик
+    expected: Крампус 2, Снеговик 1
+  - action: Закрыть и назначить 12.12 13:00 МСК, Кафе Б
+    expected: Крампус и Кафе Б сохранены
+  - action: Анна сохраняет текст
+    expected: Рецензия найдена в трекере Анны
+- id: TC-03
+  kind: edge
+  title: Повторный голос и неверный победитель
+  scenario_ref: SC-01
+  story_refs:
+  - US-04
+  - US-05
+  initial_state: Открыто голосование Б; Анна участник
+  test_data: Уникальный суффикс в автоматическом тесте; точные действия и данные в tests/prototype_api.py
+  steps:
+  - action: Анна голосует Крампус, повторяет запрос за Снеговик
+    expected: already, первый вариант, сумма голосов 1
+  - action: Анна закрывает опрос
+    expected: '403'
+  - action: Мария пытается закрыть с проигравшим вариантом
+    expected: '422'
+  risk_ref: R-01
+- id: TC-04
+  kind: edge
+  title: Закрытие и изоляция
+  scenario_ref: SC-01
+  story_refs:
+  - US-02
+  - US-05
+  - US-07
+  initial_state: Сценарии А и Б завершены, Ольга не член клуба А
+  test_data: Уникальный суффикс в автоматическом тесте; точные действия и данные в tests/prototype_api.py
+  steps:
+  - action: Голос после закрытия
+    expected: '409'
+  - action: Ольга открывает клуб А; аноним открывает трекер
+    expected: 403; 401
+  - action: Ольга пишет личную рецензию в Б без публикации
+    expected: В её трекере есть, в клубе нет
+  risk_ref: R-02
+- id: TC-05
+  kind: risk
+  title: Одна рецензия на два клуба
+  scenario_ref: SC-01
+  story_refs:
+  - US-07
+  - US-08
+  initial_state: Мария уже написала рецензию на Кармиллу в А
+  test_data: Уникальный суффикс в автоматическом тесте; точные действия и данные в tests/prototype_api.py
+  steps:
+  - action: В Б создать голосование с той же книгой, завершить, назначить встречу
+    expected: Победитель Кармилла
+  - action: Мария сохраняет рецензию на Кармиллу с публикацией в Б
+    expected: Тот же ID, две связи, оба клуба видят запись
+  risk_ref: R-02
+- id: TC-06
+  kind: normal
+  title: Новый участник
+  scenario_ref: SC-01
+  story_refs:
+  - US-01
+  - US-02
+  - US-08
+  initial_state: Клуб А уже имеет историю
+  test_data: Уникальный суффикс в автоматическом тесте; точные действия и данные в tests/prototype_api.py
+  steps:
+  - action: Зарегистрировать уникальный email, пароль StrongDemo42!
+    expected: 201; список клубов пуст
+  - action: Вступить по коду А
+    expected: Видит победителя Кармилла в истории
+- id: TC-07
+  kind: normal
+  title: 'Браузер: полный сценарий и повторное открытие'
+  scenario_ref: SC-01
+  story_refs:
+  - US-01
+  - US-03
+  - US-04
+  - US-05
+  - US-06
+  - US-07
+  - US-08
+  initial_state: Запущенный стенд; два независимых окна
+  test_data: Анна и Мария; уникальный суффикс; Кармилла/Дракула
+  steps:
+  - action: Войти, создать, проголосовать, завершить, назначить, сохранить, открыть после reload
+    expected: Все шаги в UI доступны, рецензия сохранена в правильном контексте
+runs:
+- id: RUN-TC-01
+  case_ref: TC-01
+  build: prototype-e6cb0b0abd4c
+  date: '2026-12-03T13:21:40.957024+00:00'
+  environment: Linux / Python 3.13.5 / FastAPI 0.128.2 / SQLite / HTTP localhost:8765
+  status: pass
+  actual: HTTP-статусы и assertions совпали; подробности в JSON, фильтр case=TC-01
+  evidence: evidence/api-run.json
+- id: RUN-TC-02
+  case_ref: TC-02
+  build: prototype-e6cb0b0abd4c
+  date: '2026-12-03T13:21:40.957024+00:00'
+  environment: Linux / Python 3.13.5 / FastAPI 0.128.2 / SQLite / HTTP localhost:8765
+  status: pass
+  actual: HTTP-статусы и assertions совпали; подробности в JSON, фильтр case=TC-02
+  evidence: evidence/api-run.json
+- id: RUN-TC-03
+  case_ref: TC-03
+  build: prototype-e6cb0b0abd4c
+  date: '2026-12-03T13:21:40.957024+00:00'
+  environment: Linux / Python 3.13.5 / FastAPI 0.128.2 / SQLite / HTTP localhost:8765
+  status: pass
+  actual: HTTP-статусы и assertions совпали; подробности в JSON, фильтр case=TC-03
+  evidence: evidence/api-run.json
+- id: RUN-TC-04
+  case_ref: TC-04
+  build: prototype-e6cb0b0abd4c
+  date: '2026-12-03T13:21:40.957024+00:00'
+  environment: Linux / Python 3.13.5 / FastAPI 0.128.2 / SQLite / HTTP localhost:8765
+  status: pass
+  actual: HTTP-статусы и assertions совпали; подробности в JSON, фильтр case=TC-04
+  evidence: evidence/api-run.json
+- id: RUN-TC-05
+  case_ref: TC-05
+  build: prototype-e6cb0b0abd4c
+  date: '2026-12-03T13:21:40.957024+00:00'
+  environment: Linux / Python 3.13.5 / FastAPI 0.128.2 / SQLite / HTTP localhost:8765
+  status: pass
+  actual: HTTP-статусы и assertions совпали; подробности в JSON, фильтр case=TC-05
+  evidence: evidence/api-run.json
+- id: RUN-TC-06
+  case_ref: TC-06
+  build: prototype-e6cb0b0abd4c
+  date: '2026-12-03T13:21:40.957024+00:00'
+  environment: Linux / Python 3.13.5 / FastAPI 0.128.2 / SQLite / HTTP localhost:8765
+  status: pass
+  actual: HTTP-статусы и assertions совпали; подробности в JSON, фильтр case=TC-06
+  evidence: evidence/api-run.json
+- id: RUN-TC-07
+  case_ref: TC-07
+  build: prototype-e6cb0b0abd4c
+  date: '2026-12-03T13:22:05.515739+00:00'
+  environment: Linux / Chromium Playwright / SQLite
+  status: blocked
+  actual: 'Error(''Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/\nCall log:\n  -
+    navigating to "http://127.0.0.1:8765/", waiting until "load"\n'')'
+  evidence: evidence/browser-run.json
+- id: RUN-PG-PENDING
+  case_ref: TC-01
+  build: prototype-e6cb0b0abd4c
+  date: '2026-12-03'
+  environment: Docker / PostgreSQL 16
+  status: blocked
+  actual: Docker, PostgreSQL и установка psycopg недоступны в среде подготовки. Нужен новый прогон командой.
+  evidence: null
+limitations:
+- HTTP-тесты не заменяют проверку UI и PostgreSQL
+- Продуктовая гипотеза требует отдельного пилота
+- Точный список согласованных Must have требуется подтвердить командой

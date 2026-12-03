@@ -1,0 +1,5 @@
+# Template only. Set the captain's email and the real external mount before installation.
+# The scheduler's timezone must be UTC: 17:00 UTC = 20:00 Moscow.
+MAILTO=CHANGE_ME
+BACKUP_DIR=/mnt/book-club-backups
+0 17 * * * /srv/book-club/ops/backup-job.sh

@@ -1,0 +1,312 @@
+project: Переплёт
+version: prototype-e6cb0b0abd4c
+scope_source: Предоставленный текст RAT-PoC; точного согласованного списка Must have нет, приоритеты восстановлены
+  из него и требуют сверки командой.
+scenarios:
+- id: SC-01
+  title: Выбор книги → встреча → рецензия → трекер
+  primary: true
+  actor: Организатор и участник
+  goal: Организовать встречу и сохранить читательский след
+  success: Сохранённые книга, встреча и рецензия доступны после нового запроса; автор и клуб видят запись
+    в своём контексте.
+  activities:
+  - id: A-01
+    action: Войти / зарегистрироваться
+    story_refs:
+    - US-01
+  - id: A-02
+    action: Создать клуб / вступить
+    story_refs:
+    - US-02
+  - id: A-03
+    action: Создать голосование
+    story_refs:
+    - US-03
+  - id: A-04
+    action: Проголосовать
+    story_refs:
+    - US-04
+  - id: A-05
+    action: Закрыть голосование
+    story_refs:
+    - US-05
+  - id: A-06
+    action: Назначить встречу
+    story_refs:
+    - US-06
+  - id: A-07
+    action: Написать рецензию с фото
+    story_refs:
+    - US-07
+  - id: A-08
+    action: Открыть трекер и историю
+    story_refs:
+    - US-08
+  verification:
+    role: Организатор / участник
+    task: Выбрать книгу, назначить встречу, написать и повторно открыть рецензию
+    initial_state: Запущенный прототип, два демо-аккаунта, пустой новый клуб или новое голосование
+    test_data:
+    - Анна/Мария, Кармилла/Дракула, Библиотека А
+    - Мария/Анна, Крампус/Снеговик, Кафе Б
+    expected: Победитель, дата и место, рецензия в клубе и личном трекере автора, не в чужом трекере
+    case_refs:
+    - TC-01
+    - TC-02
+    - TC-03
+    - TC-04
+    - TC-05
+    - TC-06
+stories:
+- id: US-01
+  title: Войти / зарегистрироваться
+  role: Все роли
+  goal: войти в свою учётную запись
+  benefit: отделить личные данные
+  user_story: Как Все роли, хочу войти в свою учётную запись, чтобы отделить личные данные.
+  acceptance_criteria:
+  - Корректный вход выдаёт токен; неправильный пароль даёт 401
+  - Новый аккаунт имеет пустой список клубов
+  moscow: Must
+  stage: prototype
+  status: implemented_api_verified_sqlite
+  depends_on: []
+  test_refs:
+  - TC-01
+  - TC-06
+- id: US-02
+  title: Создать клуб / вступить
+  role: Организатор / новый участник
+  goal: создать клуб или вступить по коду
+  benefit: получить доступ к клубу
+  user_story: Как Организатор / новый участник, хочу создать клуб или вступить по коду, чтобы получить
+    доступ к клубу.
+  acceptance_criteria:
+  - Создатель организатор; вступивший участник
+  - Неучастник получает 403
+  moscow: Must
+  stage: prototype
+  status: implemented_api_verified_sqlite
+  depends_on:
+  - US-01
+  test_refs:
+  - TC-01
+  - TC-04
+  - TC-06
+- id: US-03
+  title: Создать голосование
+  role: Организатор
+  goal: предложить две книги
+  benefit: выбирать книгу вне переписки
+  user_story: Как Организатор, хочу предложить две книги, чтобы выбирать книгу вне переписки.
+  acceptance_criteria:
+  - Участник видит оба варианта; организатор создаёт опрос
+  moscow: Must
+  stage: prototype
+  status: implemented_api_verified_sqlite
+  depends_on:
+  - US-02
+  test_refs:
+  - TC-01
+  - TC-02
+- id: US-04
+  title: Проголосовать
+  role: Участник
+  goal: выбрать книгу
+  benefit: видеть прозрачный результат
+  user_story: Как Участник, хочу выбрать книгу, чтобы видеть прозрачный результат.
+  acceptance_criteria:
+  - Один голос на пользователя; повтор сохраняет первый; итог не увеличивается
+  moscow: Must
+  stage: prototype
+  status: implemented_api_verified_sqlite
+  depends_on:
+  - US-03
+  test_refs:
+  - TC-01
+  - TC-02
+  - TC-03
+- id: US-05
+  title: Закрыть голосование
+  role: Организатор
+  goal: утвердить победителя
+  benefit: зафиксировать следующую книгу
+  user_story: Как Организатор, хочу утвердить победителя, чтобы зафиксировать следующую книгу.
+  acceptance_criteria:
+  - Только организатор и лидер; голос после закрытия запрещён
+  moscow: Must
+  stage: prototype
+  status: implemented_api_verified_sqlite
+  depends_on:
+  - US-04
+  test_refs:
+  - TC-01
+  - TC-03
+  - TC-04
+- id: US-06
+  title: Назначить встречу
+  role: Организатор
+  goal: указать дату и место
+  benefit: все участники видят расписание
+  user_story: Как Организатор, хочу указать дату и место, чтобы все участники видят расписание.
+  acceptance_criteria:
+  - После закрытия участник видит сохранённые дату, место и книгу
+  moscow: Must
+  stage: prototype
+  status: implemented_api_verified_sqlite
+  depends_on:
+  - US-05
+  test_refs:
+  - TC-01
+  - TC-02
+- id: US-07
+  title: Написать рецензию с фото
+  role: Участник
+  goal: сохранить впечатления и фото
+  benefit: связать личный и клубный опыт
+  user_story: Как Участник, хочу сохранить впечатления и фото, чтобы связать личный и клубный опыт.
+  acceptance_criteria:
+  - Запись с текстом и фото возвращается в трекере; публикация видна в клубе
+  - Личная запись не появляется в клубе; повторная публикация не дублирует запись
+  moscow: Must
+  stage: prototype
+  status: implemented_api_verified_sqlite
+  depends_on:
+  - US-06
+  test_refs:
+  - TC-01
+  - TC-04
+  - TC-05
+- id: US-08
+  title: Открыть трекер и историю
+  role: Участник / новый участник
+  goal: открыть прочитанное и записи
+  benefit: восстановить контекст
+  user_story: Как Участник / новый участник, хочу открыть прочитанное и записи, чтобы восстановить контекст.
+  acceptance_criteria:
+  - В трекере только свои записи; история клуба после вступления доступна
+  moscow: Must
+  stage: prototype
+  status: implemented_api_verified_sqlite
+  depends_on:
+  - US-07
+  - US-02
+  test_refs:
+  - TC-01
+  - TC-02
+  - TC-06
+- id: US-09
+  title: Ссылка на чат
+  role: Организатор
+  goal: добавить ссылку
+  benefit: общаться в привычном месте
+  user_story: Как Организатор, хочу добавить ссылку, чтобы общаться в привычном месте.
+  acceptance_criteria:
+  - HTTPS-ссылка отображается на странице клуба
+  moscow: Should
+  stage: prototype
+  status: implemented_not_verified
+  depends_on:
+  - US-02
+  test_refs: []
+- id: US-10
+  title: Сводка встреч по клубам
+  role: Участник
+  goal: видеть все встречи в одном списке
+  benefit: не пропускать расписание
+  user_story: Как Участник, хочу видеть все встречи в одном списке, чтобы не пропускать расписание.
+  acceptance_criteria:
+  - Отображаются дата, клуб, книга, сортировка по времени
+  moscow: Must
+  stage: MVP
+  status: planned
+  depends_on:
+  - US-06
+  test_refs: []
+- id: US-11
+  title: Напоминания
+  role: Участник
+  goal: получить напоминание
+  benefit: не пропустить встречу
+  user_story: Как Участник, хочу получить напоминание, чтобы не пропустить встречу.
+  acceptance_criteria:
+  - Проверочное напоминание до даты встречи
+  moscow: Should
+  stage: MVP
+  status: planned
+  depends_on:
+  - US-10
+  test_refs: []
+- id: US-12
+  title: Безопасность и миграции
+  role: Организатор / команда
+  goal: безопасно вести реальные данные
+  benefit: сохранить данные и сессии
+  user_story: Как Организатор / команда, хочу безопасно вести реальные данные, чтобы сохранить данные
+    и сессии.
+  acceptance_criteria:
+  - Версионированные миграции, rate limit, резервное восстановление проверены
+  moscow: Must
+  stage: MVP
+  status: planned
+  depends_on:
+  - US-01
+  - US-07
+  test_refs: []
+- id: US-13
+  title: Поиск каталога книг
+  role: Участник
+  goal: искать книги
+  benefit: не вводить вручную
+  user_story: Как Участник, хочу искать книги, чтобы не вводить вручную.
+  acceptance_criteria:
+  - Поиск по названию и автору
+  moscow: Could
+  stage: MVP
+  status: planned
+  depends_on:
+  - US-03
+  test_refs: []
+- id: US-14
+  title: Внешние календарь, чат, публичная лента
+  role: Участник
+  goal: интегрировать общение и календарь
+  benefit: снизить переключение
+  user_story: Как Участник, хочу интегрировать общение и календарь, чтобы снизить переключение.
+  acceptance_criteria:
+  - Не входят в согласованные границы
+  moscow: Wont
+  stage: later
+  status: out_of_scope
+  depends_on: []
+  test_refs: []
+risks:
+- id: R-01
+  description: Повторный запрос, потеря/дубль голоса
+- id: R-02
+  description: Дубли рецензий и утечка личного контекста
+- id: R-03
+  description: Участники не переходят из мессенджера
+mvp:
+  checkpoint:
+    date: '2026-12-12'
+    status: proposed
+    result: На тестовой сборке открыть сводку всех встреч Анны, проверить два клуба и сортировку; проверить
+      миграцию и резервное восстановление. Согласовать дату с преподавателем.
+  architecture_changes:
+  - Версионированные миграции PostgreSQL вместо CREATE IF NOT EXISTS
+  - Добавить индексы и проверку нагрузки PostgreSQL
+  - Вынести фото в объектное хранилище с контролем доступа
+  - Управление сессиями и rate limiting; без необходимости микросервисов
+  dependencies:
+  - US-10 зависит от US-06
+  - US-11 зависит от US-10
+  - US-12 зависит от US-01, US-07
+  pilot:
+    goal: 1 реальный клуб, 2 цикла; спросить об удобстве и фиксировать пропуски
+    metrics:
+    - 'доля завершённых голосований без расхождения: цель 100%'
+    - 'доля участников, пропустивших голосование/встречу из-за путаницы: цель ≤25%; исходные 64% из опроса
+      11 человек не являются экспериментальной контрольной группой'
+    status: planned

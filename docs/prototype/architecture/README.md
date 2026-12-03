@@ -1,0 +1,5 @@
+# Схемы C4
+
+`workspace.dsl` — одна модель, две views: Context (L1) и Containers (L2). Область: новая основная сборка, не legacy-воркер. Легенда: Person — актор, зелёный Software System/Container — наше приложение, серый External — мессенджер, цилиндр Database — хранилище. Стрелки подписаны действиями/протоколом. В браузере исполняется HTML/JS, а сервер отдаёт этот HTML и API; это не два отдельных серверных процесса. PostgreSQL — основной режим, SQLite — резервный; Neon — провайдер БД в схеме deployment.mmd (не отдельная функциональная система).
+
+Проверка Structurizr: в корне репозитория запустите `docker run --rm -it -p 8081:8080 -v "${PWD}/docs/prototype/architecture:/usr/local/structurizr" structurizr/lite`, откройте http://localhost:8081, выберите Context и Containers. На PowerShell тот же путь `${PWD}`; если Docker запрашивает разрешение на папку, разрешите. В среде подготовки Structurizr/Docker недоступен; синтаксис составлен вручную, визуальная проверка остаётся за командой. Не заявлять, что схемы уже открыты в Structurizr. [Критический путь](path.yaml), [ADR](ADR-002.md).

@@ -1,0 +1,9 @@
+flowchart LR
+  U[Браузер пользователя] -->|HTTPS| R[Render: FastAPI + HTML]
+  R -->|PostgreSQL TLS| N[(Neon PostgreSQL)]
+  G[GitHub: репозиторий] -->|Docker build| R
+  L[Браузер localhost:8080] -->|HTTP| W[Docker web: FastAPI + HTML]
+  W -->|TCP 5432| D[(Docker db: PostgreSQL 16)]
+  D --- V[(Named volume prototype_data)]
+  L -->|резерв HTTP| S[Python Uvicorn]
+  S --- F[(SQLite file)]

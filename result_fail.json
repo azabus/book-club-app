@@ -1,0 +1,43 @@
+{
+ "summary": {
+  "vote_p50": 1926.8513199999688,
+  "vote_p95": 2004.0036249999957,
+  "vote_max": 2007.7649079998992,
+  "open_p50": 2002.369445999875,
+  "open_p95": 2004.3857559999196,
+  "poll_p50": 1585.4690000001028,
+  "poll_p95": 2004.6048099998188,
+  "vote_db_p50": 3.0,
+  "vote_db_p95": 6.3,
+  "n_votes": 182,
+  "n_poll": 1080,
+  "codes": {
+   "open:200": 82,
+   "vote:200": 92,
+   "poll:200": 550,
+   "vote_dup:200": 8,
+   "poll:503": 530,
+   "open:503": 100,
+   "vote:503": 90
+  }
+ },
+ "verify_before_retry": {
+  "accepted": 92,
+  "lost": 0,
+  "dup_pairs": 0
+ },
+ "rejected": 90,
+ "rejected_503": 90,
+ "rejected_slower_than_3s": 0,
+ "max_reject_ms": 2007.7649079998992,
+ "retry": {
+  "retry:200": 90
+ },
+ "verify_after_retry": {
+  "accepted": 90,
+  "lost": 0,
+  "dup_pairs": 0
+ },
+ "rejected_present_in_db_before_retry": 0,
+ "retry_all_present_once": true
+}

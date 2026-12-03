@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bookclub-prototype
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DSN
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

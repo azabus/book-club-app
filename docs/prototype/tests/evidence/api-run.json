@@ -1,0 +1,514 @@
+{
+  "status": "pass",
+  "date": "2026-12-03T13:21:40.957024+00:00",
+  "environment": {
+    "status": "ok",
+    "database": "sqlite"
+  },
+  "base": "http://127.0.0.1:8765",
+  "error": null,
+  "trace": [
+    {
+      "case": "setup",
+      "method": "GET",
+      "path": "/health",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'status': 'ok', 'database': 'sqlite'}"
+    },
+    {
+      "case": "setup",
+      "method": "POST",
+      "path": "/api/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'name': 'Анна'}"
+    },
+    {
+      "case": "setup",
+      "method": "POST",
+      "path": "/api/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'name': 'Мария'}"
+    },
+    {
+      "case": "setup",
+      "method": "POST",
+      "path": "/api/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'name': 'Ольга'}"
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/api/clubs",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3'}"
+    },
+    {
+      "case": "TC-01",
+      "method": "GET",
+      "path": "/api/clubs/687b2403c5f5460197bb208342441bb3",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3', 'name': 'Тест 055340e6', 'invite': '8CBBC4B828', 'chat': '', 'role': 'organizer', 'polls': [], 'reviews': []}"
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/api/join",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3'}"
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/api/clubs/687b2403c5f5460197bb208342441bb3/polls",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "{'id': 'e082ac56421e42a094ef201f721e4a19'}"
+    },
+    {
+      "case": "TC-01",
+      "method": "GET",
+      "path": "/api/clubs/687b2403c5f5460197bb208342441bb3",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3', 'name': 'Тест 055340e6', 'invite': '8CBBC4B828', 'chat': '', 'role': 'member', 'polls': [{'id': 'e082ac56421e42a094ef201f721e4a19', 'club': '687b2403c5f5460197bb208342441bb3', 'title': 'Готика 055340e6', 'st"
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/api/polls/e082ac56421e42a094ef201f721e4a19/vote",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'status': 'accepted', 'book': 'd88a91a2f5694f6bb611fab5b2ae4fc6'}"
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/api/polls/e082ac56421e42a094ef201f721e4a19/vote",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'status': 'accepted', 'book': 'd88a91a2f5694f6bb611fab5b2ae4fc6'}"
+    },
+    {
+      "case": "TC-01",
+      "method": "POST",
+      "path": "/api/polls/e082ac56421e42a094ef201f721e4a19/close",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'winner': 'd88a91a2f5694f6bb611fab5b2ae4fc6'}"
+    },
+    {
+      "case": "TC-01",
+      "method": "PUT",
+      "path": "/api/polls/e082ac56421e42a094ef201f721e4a19/meeting",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'date': '2026-12-05T12:00:00+00:00', 'place': 'Библиотека А'}"
+    },
+    {
+      "case": "TC-01",
+      "method": "PUT",
+      "path": "/api/polls/e082ac56421e42a094ef201f721e4a19/review",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': 'eddba78099df4ae082d389028e1cee70', 'published': True}"
+    },
+    {
+      "case": "TC-01",
+      "method": "GET",
+      "path": "/api/tracker",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "1 rows"
+    },
+    {
+      "case": "TC-01",
+      "assertion": "Рецензия и фото сохранены в трекере Марии",
+      "pass": true
+    },
+    {
+      "case": "TC-01",
+      "method": "GET",
+      "path": "/api/clubs/687b2403c5f5460197bb208342441bb3",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3', 'name': 'Тест 055340e6', 'invite': '8CBBC4B828', 'chat': '', 'role': 'organizer', 'polls': [{'id': 'e082ac56421e42a094ef201f721e4a19', 'club': '687b2403c5f5460197bb208342441bb3', 'title': 'Готика 055340e6', "
+    },
+    {
+      "case": "TC-01",
+      "assertion": "Та же запись видна Анне в клубе",
+      "pass": true
+    },
+    {
+      "case": "TC-01",
+      "method": "GET",
+      "path": "/api/tracker",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "0 rows"
+    },
+    {
+      "case": "TC-01",
+      "assertion": "В трекере Анны чужой записи нет",
+      "pass": true
+    },
+    {
+      "case": "TC-01",
+      "method": "GET",
+      "path": "/api/clubs/687b2403c5f5460197bb208342441bb3",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3', 'name': 'Тест 055340e6', 'invite': '8CBBC4B828', 'chat': '', 'role': 'member', 'polls': [{'id': 'e082ac56421e42a094ef201f721e4a19', 'club': '687b2403c5f5460197bb208342441bb3', 'title': 'Готика 055340e6', 'st"
+    },
+    {
+      "case": "TC-01",
+      "assertion": "Встреча сохранена",
+      "pass": true
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/api/clubs",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "GET",
+      "path": "/api/clubs/747407e986ab4266be77f78294f499f7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7', 'name': 'Зима 055340e6', 'invite': '7FFC7776D0', 'chat': '', 'role': 'organizer', 'polls': [], 'reviews': []}"
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/api/join",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/api/join",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/api/clubs/747407e986ab4266be77f78294f499f7/polls",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "{'id': 'a41ab5fc0181405eb594219b81677f7f'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "GET",
+      "path": "/api/clubs/747407e986ab4266be77f78294f499f7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7', 'name': 'Зима 055340e6', 'invite': '7FFC7776D0', 'chat': '', 'role': 'member', 'polls': [{'id': 'a41ab5fc0181405eb594219b81677f7f', 'club': '747407e986ab4266be77f78294f499f7', 'title': 'Зима 055340e6', 'stat"
+    },
+    {
+      "case": "TC-03",
+      "method": "POST",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/vote",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'status': 'accepted', 'book': '54d59074417943e28a583ec150438c5f'}"
+    },
+    {
+      "case": "TC-03",
+      "method": "POST",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/vote",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'status': 'already', 'book': '54d59074417943e28a583ec150438c5f'}"
+    },
+    {
+      "case": "TC-03",
+      "assertion": "Повтор не изменил выбор",
+      "pass": true
+    },
+    {
+      "case": "TC-03",
+      "method": "GET",
+      "path": "/api/clubs/747407e986ab4266be77f78294f499f7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7', 'name': 'Зима 055340e6', 'invite': '7FFC7776D0', 'chat': '', 'role': 'member', 'polls': [{'id': 'a41ab5fc0181405eb594219b81677f7f', 'club': '747407e986ab4266be77f78294f499f7', 'title': 'Зима 055340e6', 'stat"
+    },
+    {
+      "case": "TC-03",
+      "assertion": "Ровно один голос",
+      "pass": true
+    },
+    {
+      "case": "TC-03",
+      "method": "POST",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/close",
+      "expected_status": 403,
+      "actual_status": 403,
+      "result": "{'detail': 'Недостаточно прав в клубе'}"
+    },
+    {
+      "case": "TC-03",
+      "method": "POST",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/close",
+      "expected_status": 422,
+      "actual_status": 422,
+      "result": "{'detail': 'Выберите вариант с максимальным числом голосов'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/vote",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'status': 'accepted', 'book': 'be9534b8f99144e393c8b4391eaed4e8'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/vote",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'status': 'accepted', 'book': '54d59074417943e28a583ec150438c5f'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "POST",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/close",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'winner': '54d59074417943e28a583ec150438c5f'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "PUT",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/meeting",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'date': '2026-12-12T10:00:00+00:00', 'place': 'Кафе Б'}"
+    },
+    {
+      "case": "TC-02",
+      "method": "PUT",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/review",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '9d0a13ad17b8484da81d93f8fe7f7ad0', 'published': True}"
+    },
+    {
+      "case": "TC-02",
+      "method": "GET",
+      "path": "/api/tracker",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "1 rows"
+    },
+    {
+      "case": "TC-02",
+      "assertion": "Второй результат в другом аккаунте",
+      "pass": true
+    },
+    {
+      "case": "TC-02",
+      "method": "GET",
+      "path": "/api/clubs/747407e986ab4266be77f78294f499f7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7', 'name': 'Зима 055340e6', 'invite': '7FFC7776D0', 'chat': '', 'role': 'member', 'polls': [{'id': 'a41ab5fc0181405eb594219b81677f7f', 'club': '747407e986ab4266be77f78294f499f7', 'title': 'Зима 055340e6', 'stat"
+    },
+    {
+      "case": "TC-02",
+      "assertion": "Дата/место второго набора",
+      "pass": true
+    },
+    {
+      "case": "TC-04",
+      "method": "POST",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/vote",
+      "expected_status": 409,
+      "actual_status": 409,
+      "result": "{'detail': 'Голосование закрыто'}"
+    },
+    {
+      "case": "TC-04",
+      "method": "GET",
+      "path": "/api/clubs/687b2403c5f5460197bb208342441bb3",
+      "expected_status": 403,
+      "actual_status": 403,
+      "result": "{'detail': 'Недостаточно прав в клубе'}"
+    },
+    {
+      "case": "TC-04",
+      "method": "GET",
+      "path": "/api/tracker",
+      "expected_status": 401,
+      "actual_status": 401,
+      "result": "{'detail': 'Войдите в аккаунт'}"
+    },
+    {
+      "case": "TC-04",
+      "method": "PUT",
+      "path": "/api/polls/a41ab5fc0181405eb594219b81677f7f/review",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': 'fcefb05643e34d4e9a332d6ef982f4dd', 'published': False}"
+    },
+    {
+      "case": "TC-04",
+      "method": "GET",
+      "path": "/api/tracker",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "1 rows"
+    },
+    {
+      "case": "TC-04",
+      "assertion": "Личная рецензия в своём трекере",
+      "pass": true
+    },
+    {
+      "case": "TC-04",
+      "method": "GET",
+      "path": "/api/clubs/747407e986ab4266be77f78294f499f7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7', 'name': 'Зима 055340e6', 'invite': '7FFC7776D0', 'chat': '', 'role': 'organizer', 'polls': [{'id': 'a41ab5fc0181405eb594219b81677f7f', 'club': '747407e986ab4266be77f78294f499f7', 'title': 'Зима 055340e6', 's"
+    },
+    {
+      "case": "TC-04",
+      "assertion": "Личная рецензия не видна клубу",
+      "pass": true
+    },
+    {
+      "case": "TC-05",
+      "method": "POST",
+      "path": "/api/clubs/747407e986ab4266be77f78294f499f7/polls",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "{'id': 'e726d9ef71fb47338aabc2189c93e731'}"
+    },
+    {
+      "case": "TC-05",
+      "method": "POST",
+      "path": "/api/polls/e726d9ef71fb47338aabc2189c93e731/vote",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'status': 'accepted', 'book': 'd88a91a2f5694f6bb611fab5b2ae4fc6'}"
+    },
+    {
+      "case": "TC-05",
+      "method": "POST",
+      "path": "/api/polls/e726d9ef71fb47338aabc2189c93e731/close",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'winner': 'd88a91a2f5694f6bb611fab5b2ae4fc6'}"
+    },
+    {
+      "case": "TC-05",
+      "method": "PUT",
+      "path": "/api/polls/e726d9ef71fb47338aabc2189c93e731/meeting",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'date': '2026-12-15T10:00:00+00:00', 'place': 'Кафе В'}"
+    },
+    {
+      "case": "TC-05",
+      "method": "PUT",
+      "path": "/api/polls/e726d9ef71fb47338aabc2189c93e731/review",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': 'eddba78099df4ae082d389028e1cee70', 'published': True}"
+    },
+    {
+      "case": "TC-05",
+      "method": "GET",
+      "path": "/api/tracker",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "1 rows"
+    },
+    {
+      "case": "TC-05",
+      "assertion": "Одна рецензия на книгу, две связи",
+      "pass": true
+    },
+    {
+      "case": "TC-05",
+      "method": "GET",
+      "path": "/api/clubs/687b2403c5f5460197bb208342441bb3",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3', 'name': 'Тест 055340e6', 'invite': '8CBBC4B828', 'chat': '', 'role': 'member', 'polls': [{'id': 'e082ac56421e42a094ef201f721e4a19', 'club': '687b2403c5f5460197bb208342441bb3', 'title': 'Готика 055340e6', 'st"
+    },
+    {
+      "case": "TC-05",
+      "method": "GET",
+      "path": "/api/clubs/747407e986ab4266be77f78294f499f7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '747407e986ab4266be77f78294f499f7', 'name': 'Зима 055340e6', 'invite': '7FFC7776D0', 'chat': '', 'role': 'organizer', 'polls': [{'id': 'a41ab5fc0181405eb594219b81677f7f', 'club': '747407e986ab4266be77f78294f499f7', 'title': 'Зима 055340e6', 's"
+    },
+    {
+      "case": "TC-05",
+      "assertion": "Оба клуба видят тот же ID",
+      "pass": true
+    },
+    {
+      "case": "TC-06",
+      "method": "POST",
+      "path": "/api/register",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "{'name': 'Новый'}"
+    },
+    {
+      "case": "TC-06",
+      "method": "GET",
+      "path": "/api/clubs",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "0 rows"
+    },
+    {
+      "case": "TC-06",
+      "assertion": "Новый аккаунт без клубов",
+      "pass": true
+    },
+    {
+      "case": "TC-06",
+      "method": "POST",
+      "path": "/api/join",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3'}"
+    },
+    {
+      "case": "TC-06",
+      "method": "GET",
+      "path": "/api/clubs/687b2403c5f5460197bb208342441bb3",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "{'id': '687b2403c5f5460197bb208342441bb3', 'name': 'Тест 055340e6', 'invite': '8CBBC4B828', 'chat': '', 'role': 'member', 'polls': [{'id': 'e082ac56421e42a094ef201f721e4a19', 'club': '687b2403c5f5460197bb208342441bb3', 'title': 'Готика 055340e6', 'st"
+    },
+    {
+      "case": "TC-06",
+      "assertion": "История клуба после вступления",
+      "pass": true
+    }
+  ]
+}

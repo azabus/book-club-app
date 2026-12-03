@@ -1,0 +1,60 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Голосование клуба</title>
+<style>
+:root{--ink:#1f2430;--mut:#6b7280;--acc:#7c3aed;--bg:#faf7ff;--line:#e5def5}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:420px;margin:0 auto;padding:16px}
+h1{font-size:18px;margin:0 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.banner{display:none;background:#fff4e5;border:1px solid #f5c26b;color:#7a4b00;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;margin:8px 0;position:relative;overflow:hidden;font:inherit;cursor:pointer}
+.opt .bar{position:absolute;inset:0 auto 0 0;background:#ece3ff;z-index:0;transition:width .3s}
+.opt span{position:relative;z-index:1;display:flex;justify-content:space-between}
+.opt.mine{border-color:var(--acc);font-weight:600}.opt:disabled{cursor:default;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)}select{font:inherit;padding:4px}
+.status{font-size:13px;margin-top:8px;min-height:18px}.ok{color:#047857}.bad{color:#b91c1c}
+button.retry{font:inherit;margin-left:8px}
+</style></head><body><div class="wrap">
+<h1>Голосование клуба: следующая книга</h1>
+<div class="row">Участник: <select id="user"></select> Голосование №: <select id="poll"></select></div>
+<div class="banner" id="banner"></div>
+<div class="card"><div id="title" style="font-weight:600;margin-bottom:4px"></div><div id="options"></div>
+<div class="status" id="status"></div></div>
+<div class="sub" id="upd"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=1;i<=12;i++)$("user").add(new Option("Участник "+i,i));
+for(let i=1;i<=3;i++)$("poll").add(new Option(i,i));
+let interval=10000,fails=0,timer=null,data=null,online=true;
+const key=()=>`snap:${$("user").value}:${$("poll").value}`;
+const hdr=()=>({"X-User-Id":$("user").value});
+function save(d){try{localStorage.setItem(key(),JSON.stringify({d,t:new Date().toISOString()}))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(key()))}catch(e){return null}}
+function fmt(t){const x=new Date(t);return x.toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function render(d,stale,t){
+  data=d;$("title").textContent=d.title;const tot=d.options.reduce((a,o)=>a+o.votes,0)||1;
+  $("options").innerHTML="";
+  d.options.forEach(o=>{const b=document.createElement("button");b.className="opt"+(d.my_vote===o.id?" mine":"");
+    b.disabled=stale||d.my_vote!==null;b.innerHTML=`<i class="bar" style="width:${100*o.votes/tot}%"></i><span><b>${o.book}</b><b>${o.votes}</b></span>`;
+    b.onclick=()=>vote(o.id);$("options").appendChild(b)});
+  const bn=$("banner");
+  if(stale){bn.style.display="block";bn.innerHTML=`Нет связи с сервером. Показаны сохранённые данные, обновлено: ${fmt(t)}. Голосование доступно после восстановления связи. <button class="retry" onclick="refresh()">Повторить</button>`}
+  else bn.style.display="none";
+  $("upd").textContent=stale?`Устаревшие данные (кэш браузера), обновлено: ${fmt(t)}`:`Обновлено: ${fmt(new Date())}`;
+}
+async function refresh(){
+  try{const r=await fetch(`/polls/${$("poll").value}`,{headers:hdr()});
+    if(!r.ok)throw new Error(r.status);const d=await r.json();fails=0;interval=10000;online=true;save(d);render(d,false)}
+  catch(e){fails++;interval=Math.min(60000,interval*2);online=false;const s=load();
+    if(s)render(s.d,true,s.t);else{$("title").textContent="Сервис временно недоступен";$("options").innerHTML="";$("banner").style.display="none";$("upd").textContent=""}}
+  clearTimeout(timer);timer=setTimeout(refresh,interval);
+}
+async function vote(id){
+  $("status").textContent="Отправляем…";$("status").className="status";
+  try{const r=await fetch(`/polls/${$("poll").value}/vote/${id}`,{method:"POST",headers:hdr()});
+    if(!r.ok)throw new Error(r.status);const b=await r.json();
+    $("status").textContent=b.status==="accepted"?"Голос принят":"Вы уже голосовали: учтён первый выбор";$("status").className="status ok";refresh()}
+  catch(e){$("status").textContent="Сервис временно недоступен, голос не сохранён. Выбор можно повторить позже.";$("status").className="status bad"}
+}
+$("user").onchange=$("poll").onchange=refresh;refresh();
+</script></body></html>

@@ -1,0 +1,77 @@
+scenario_ref: SC-01
+scope: C4 Containers, идентификаторы из workspace.dsl
+steps:
+- id: P-01
+  action: Ввод email/пароля
+  container: browser
+  target: api
+  operation: POST /api/login
+  story_refs:
+  - US-01
+  risk_ref: null
+- id: P-02
+  action: Проверка пароля и чтение клубов
+  container: api
+  target: db
+  operation: SELECT bc_users, bc_members
+  story_refs:
+  - US-01
+  risk_ref: null
+- id: P-03
+  action: Создание клуба/опроса
+  container: api
+  target: db
+  operation: INSERT bc_clubs, bc_polls, bc_books, bc_options
+  story_refs:
+  - US-02
+  - US-03
+  risk_ref: null
+- id: P-04
+  action: Голос участника
+  container: api
+  target: db
+  operation: INSERT bc_votes; PRIMARY KEY; lock poll
+  story_refs:
+  - US-04
+  risk_ref: R-01
+- id: P-05
+  action: Закрытие и выбор победителя
+  container: api
+  target: db
+  operation: UPDATE bc_polls; lock poll; count votes
+  story_refs:
+  - US-05
+  risk_ref: R-01
+- id: P-06
+  action: Назначение встречи
+  container: api
+  target: db
+  operation: UPSERT bc_meetings
+  story_refs:
+  - US-06
+  risk_ref: null
+- id: P-07
+  action: Рецензия и публикация
+  container: api
+  target: db
+  operation: Транзакция UPSERT bc_reviews, INSERT/DELETE bc_publications
+  story_refs:
+  - US-07
+  risk_ref: R-02
+- id: P-08
+  action: Повторное открытие
+  container: api
+  target: db
+  operation: SELECT по автору/членству; GET tracker/club
+  story_refs:
+  - US-08
+  risk_ref: R-02
+- id: P-09
+  action: Отображение результата
+  container: browser
+  target: api
+  operation: GET /api/tracker или /api/clubs/{c}; JSON → UI
+  story_refs:
+  - US-08
+  risk_ref: null
+latency: Не измерялась на PostgreSQL; бюджет не уточняется.

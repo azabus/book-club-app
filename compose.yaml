@@ -1,0 +1,27 @@
+name: book-club-prototype
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bookclub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bookclub-local}
+      POSTGRES_DB: bookclub
+    volumes:
+      - prototype_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U bookclub -d bookclub']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build: .
+    environment:
+      DSN: postgresql://bookclub:${POSTGRES_PASSWORD:-bookclub-local}@db:5432/bookclub
+      SESSION_SECRET: ${SESSION_SECRET:-local-demo-secret-not-for-internet}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${FRONTEND_PORT:-8080}:8000'
+volumes:
+  prototype_data:
